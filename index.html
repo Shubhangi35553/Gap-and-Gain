@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gap &amp; Gain — Daily Journal</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E0A83E">
+<meta name="description" content="A daily reflection journal for 3 wins today, 3 wins tomorrow, and 3 gratitude entries.">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px;
+    --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Roboto Mono', monospace;
+  }
+  html[data-theme="day"] {
+    --bg:#E4DBF6; --bg-soft:#D8CBF0; --bg-elevated:#FAF7FF;
+    --paper-line: rgba(62,51,88,0.10); --margin-rule: rgba(224,168,62,0.4);
+    --ink:#3E3358; --ink-soft:#7A6F98; --ink-faint:#A79CC4;
+    --accent:#E0A83E; --accent-strong:#C98A22; --accent-soft: rgba(224,168,62,0.18);
+    --leaf:#7FA377; --shadow: rgba(62,51,88,0.14); --card-border: rgba(62,51,88,0.10); --danger:#B0503C;
+  }
+  html[data-theme="night"] {
+    --bg:#1D1830; --bg-soft:#241D3D; --bg-elevated:#2A2347;
+    --paper-line: rgba(237,230,249,0.08); --margin-rule: rgba(242,201,125,0.3);
+    --ink:#EDE6F9; --ink-soft:#B8A9DC; --ink-faint:#7C6FA0;
+    --accent:#F2C97D; --accent-strong:#F7DDA3; --accent-soft: rgba(242,201,125,0.18);
+    --leaf:#8FB58A; --shadow: rgba(0,0,0,0.45); --card-border: rgba(237,230,249,0.10); --danger:#E28169;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-body); min-height:100vh;
+    transition: background 0.4s ease, color 0.4s ease; -webkit-font-smoothing:antialiased; position:relative;
+  }
+  button { font-family: var(--font-body); cursor:pointer; }
+  input:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* ---------- Background silhouettes ---------- */
+  .bg-silhouettes { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .bg-silhouettes svg { position:absolute; fill: var(--ink); opacity:0.08; transition: opacity 0.5s ease; }
+  .bg-silhouettes svg.sil-sun { top:6%; right:10%; width:130px; fill: var(--accent); opacity:0.2; }
+  .bg-silhouettes svg.sil-stars { top:0; left:0; width:100%; height:260px; opacity:0; fill: var(--accent); }
+  .bg-silhouettes svg.sil-rainbow { left:-30px; bottom:-30px; width:260px; opacity:1; }
+  .bg-silhouettes svg.sil-birds1 { top:14%; left:8%; width:100px; }
+  .bg-silhouettes svg.sil-birds2 { top:32%; right:12%; width:78px; }
+  html[data-theme="night"] .bg-silhouettes svg.sil-sun { opacity:0; }
+  html[data-theme="night"] .bg-silhouettes svg.sil-stars { opacity:0.55; }
+  @media (max-width:680px){
+    .bg-silhouettes svg.sil-sun{ width:90px; }
+    .bg-silhouettes svg.sil-rainbow{ width:180px; }
+    .bg-silhouettes svg.sil-birds1{ width:70px; }
+    .bg-silhouettes svg.sil-birds2{ width:56px; }
+  }
+
+  .app { max-width:900px; margin:0 auto; padding:20px 20px 60px; position:relative; z-index:1; }
+
+  /* ---------- Header ---------- */
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:10px 4px 26px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand-mark { width:30px; height:30px; flex-shrink:0; }
+  .brand-text { font-family: var(--font-display); font-weight:700; font-size:1.35rem; }
+  .brand-text .amp { color: var(--accent); font-style:italic; }
+  .header-actions { display:flex; gap:8px; align-items:center; }
+  .icon-btn {
+    background: var(--bg-elevated); border:1px solid var(--card-border); color: var(--ink); border-radius:999px;
+    width:40px; height:40px; display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 1px 2px var(--shadow); transition: transform 0.15s ease; font-size:1.05rem;
+  }
+  .icon-btn:hover { transform: translateY(-1px); }
+
+  /* ---------- Dashboard ---------- */
+  .dashboard { display:grid; grid-template-columns:1.15fr 0.85fr 0.85fr; gap:16px; margin-bottom:28px; }
+  @media (max-width:820px){ .dashboard{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .dashboard{ grid-template-columns:1fr; } }
+  .stats-card { display:flex; flex-direction:column; justify-content:center; gap:9px; }
+  .stats-card h3 { margin:0 0 2px; font-family: var(--font-display); font-size:1rem; font-weight:700; }
+  .stat-row { display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:0.83rem; color: var(--ink-soft); }
+  .stat-row .stat-num { font-family: var(--font-mono); font-size:1.15rem; color: var(--ink); font-weight:600; }
+  .ideas-card { padding:16px 22px; margin-bottom:26px; }
+  .ideas-toggle { width:100%; display:flex; align-items:center; justify-content:space-between; background:transparent; border:none; color: var(--ink); font-size:0.95rem; font-weight:600; padding:6px 0; font-family: var(--font-body); }
+  .ideas-body { grid-template-columns: repeat(3,1fr); gap:20px; margin-top:14px; }
+  @media (max-width:680px){ .ideas-body{ grid-template-columns:1fr; } }
+  .ideas-col h4 { margin:0 0 8px; font-family: var(--font-display); font-size:0.92rem; }
+  .ideas-col ul { margin:0; padding-left:18px; }
+  .ideas-col li { font-size:0.85rem; color: var(--ink-soft); margin-bottom:6px; line-height:1.42; }
+  .card { background: var(--bg-elevated); border:1px solid var(--card-border); border-radius: var(--radius-lg); box-shadow: 0 2px 10px var(--shadow); padding:22px 24px; }
+  .quote-card { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
+  .quote-card::before { content:""; position:absolute; top:-40%; left:50%; width:220px; height:220px; background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%); transform: translateX(-50%); pointer-events:none; }
+  .quote-eyebrow { font-family: var(--font-mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color: var(--accent-strong); margin-bottom:10px; }
+  .quote-text { font-family: var(--font-display); font-size:1.28rem; font-weight:500; line-height:1.45; font-style:italic; margin:0 0 10px; position:relative; }
+  .quote-caption { font-size:0.78rem; color: var(--ink-faint); }
+  .arc-card { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .arc-svg { width:100%; max-width:280px; height:auto; }
+  .arc-label { font-family: var(--font-mono); font-size:0.62rem; letter-spacing:0.1em; fill: var(--ink-faint); }
+  .arc-caption { font-size:0.85rem; color: var(--ink-soft); margin-top:6px; line-height:1.4; }
+  .arc-streak { font-family: var(--font-display); font-size:1.6rem; font-weight:700; }
+  .arc-streak .accent { color: var(--accent-strong); }
+
+  /* ---------- Ledger entry ---------- */
+  .section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:6px 0 14px; }
+  .section-heading h2 { font-family: var(--font-display); font-weight:700; font-size:1.3rem; margin:0; }
+  .section-heading .date-tag { font-family: var(--font-mono); font-size:0.78rem; color: var(--ink-soft); }
+  .ledger-card {
+    background: var(--bg-elevated); border:1px solid var(--card-border); border-radius: var(--radius-lg);
+    box-shadow: 0 2px 10px var(--shadow); padding:8px 24px 20px 40px; position:relative; overflow:hidden; margin-bottom:26px;
+    background-image: repeating-linear-gradient(to bottom, transparent, transparent 41px, var(--paper-line) 42px);
+    background-position:0 68px;
+  }
+  .ledger-card::before { content:""; position:absolute; top:0; bottom:0; left:26px; width:1px; background: var(--margin-rule); }
+  .ledger-block { padding-top:18px; }
+  .ledger-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .ledger-icon { width:20px; height:20px; border-radius:50%; background: var(--accent-soft); color: var(--accent-strong); display:flex; align-items:center; justify-content:center; font-size:0.7rem; flex-shrink:0; }
+  .ledger-head h3 { font-weight:600; font-size:0.95rem; margin:0; }
+  .info-btn { margin-left:auto; background:transparent; border:1px solid var(--card-border); color: var(--ink-soft); width:20px; height:20px; border-radius:50%; font-size:0.68rem; line-height:1; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .info-btn:hover { color: var(--accent-strong); border-color: var(--accent); }
+  .info-hint { display:none; font-size:0.8rem; color: var(--ink-soft); background: var(--bg-soft); border-radius: var(--radius-sm); padding:10px 12px; margin:2px 0 10px; line-height:1.45; }
+  .info-hint.open { display:block; }
+  .lines { display:flex; flex-direction:column; }
+  .line { display:flex; align-items:center; gap:10px; padding:9px 0; }
+  .line-index { font-family: var(--font-mono); font-size:0.72rem; color: var(--ink-faint); width:16px; flex-shrink:0; }
+  .line input { flex:1; border:none; background:transparent; font-size:0.98rem; color: var(--ink); padding:2px 2px 6px; border-bottom:1px dashed var(--paper-line); }
+  .line input::placeholder { color: var(--ink-faint); font-style:italic; }
+  .entry-actions { display:flex; align-items:center; gap:12px; margin-top:10px; padding-left:2px; }
+  .btn { font-weight:600; font-size:0.92rem; border:none; border-radius:999px; padding:11px 22px; transition: transform 0.15s ease; }
+  .btn-primary { background: var(--accent); color:#fff; box-shadow: 0 2px 8px var(--accent-soft); }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-ghost { background:transparent; color: var(--ink-soft); border:1px solid var(--card-border); }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-danger { background:transparent; color: var(--danger); border:1px solid var(--danger); }
+  .save-hint { font-size:0.78rem; color: var(--ink-faint); }
+
+  /* ---------- History ---------- */
+  .history-list { display:flex; flex-direction:column; gap:10px; }
+  .history-row { background: var(--bg-elevated); border:1px solid var(--card-border); border-radius: var(--radius-md); box-shadow: 0 1px 4px var(--shadow); overflow:hidden; }
+  .history-row-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; cursor:pointer; }
+  .history-row-date { font-family: var(--font-mono); font-size:0.85rem; }
+  .history-row-preview { font-size:0.85rem; color: var(--ink-soft); flex:1; margin:0 14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .history-chevron { color: var(--ink-faint); transition: transform 0.2s ease; font-size:0.8rem; }
+  .history-row.open .history-chevron { transform: rotate(180deg); }
+  .history-row-body { padding:0 24px 20px 40px; display:none; }
+  .history-row.open .history-row-body { display:block; }
+  .history-empty { color: var(--ink-faint); font-size:0.9rem; padding:20px 4px; text-align:center; }
+  .cal-nav { display:flex; align-items:center; gap:10px; }
+  .cal-nav-btn { background: var(--bg-elevated); border:1px solid var(--card-border); color: var(--ink); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; box-shadow: 0 1px 2px var(--shadow); }
+  .calendar-card { padding:20px 22px; }
+  .cal-weekdays { display:grid; grid-template-columns: repeat(7,1fr); margin-bottom:4px; }
+  .cal-weekday { text-align:center; font-family: var(--font-mono); font-size:0.64rem; letter-spacing:0.05em; text-transform:uppercase; color: var(--ink-faint); padding-bottom:4px; }
+  .cal-grid { display:grid; grid-template-columns: repeat(7,1fr); gap:6px; }
+  .cal-day { aspect-ratio:1; border:none; background:transparent; border-radius:10px; font-size:0.85rem; font-family: var(--font-body); color: var(--ink-faint); display:flex; align-items:center; justify-content:center; }
+  .cal-day-empty { visibility:hidden; }
+  .cal-day.has-entry { color: var(--ink); background: var(--accent-soft); font-weight:600; cursor:pointer; }
+  .cal-day.is-today { outline:2px solid var(--accent); color: var(--ink); font-weight:700; cursor:pointer; }
+  .cal-day.is-selected { background: var(--accent); color:#fff; }
+  .cal-day:disabled { cursor:default; opacity:0.4; }
+  .calendar-detail { margin-top:16px; padding-top:16px; border-top:1px dashed var(--paper-line); }
+  .calendar-detail-empty { text-align:center; color: var(--ink-faint); font-size:0.85rem; padding:8px 0 2px; }
+  .footnote { text-align:center; font-size:0.76rem; color: var(--ink-faint); margin-top:30px; }
+
+  /* ---------- Modals ---------- */
+  .modal-overlay { position:fixed; inset:0; background: rgba(20,12,8,0.5); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .modal-overlay.hidden { display:none; }
+  .modal { background: var(--bg-elevated); border-radius: var(--radius-lg); border:1px solid var(--card-border); max-width:420px; width:100%; padding:26px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+  .modal h3 { font-family: var(--font-display); margin:0 0 4px; font-size:1.2rem; }
+  .modal p.sub { color: var(--ink-soft); font-size:0.85rem; margin:0 0 16px; line-height:1.5; }
+  .radio-row { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+  .radio-opt { display:flex; align-items:center; gap:10px; font-size:0.92rem; }
+  .date-range-row { display:flex; gap:10px; margin:-4px 0 16px 26px; }
+  .date-range-row.hidden { display:none; }
+  .text-input { width:100%; font-family: var(--font-body); font-size:0.9rem; padding:10px 12px; border-radius: var(--radius-sm); border:1px solid var(--card-border); background: var(--bg-soft); color: var(--ink); margin-bottom:10px; }
+  .modal-actions { display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:10px; flex-wrap:wrap; }
+
+  /* ---------- Toast ---------- */
+  #toast { position:fixed; bottom:22px; left:50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding:12px 20px; border-radius:999px; font-size:0.85rem; opacity:0; pointer-events:none; transition: opacity 0.25s ease, transform 0.25s ease; z-index:210; box-shadow: 0 6px 20px rgba(0,0,0,0.3); max-width:80vw; text-align:center; }
+  #toast.show { opacity:1; transform: translateX(-50%) translateY(0); }
+  #toast.error { background: var(--danger); color:#fff; }
+  #confettiCanvas { position:fixed; inset:0; pointer-events:none; z-index:70; }
+
+  /* ---------- Intro overlay ---------- */
+  #introOverlay { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%); overflow:hidden; transition: opacity 0.85s ease; cursor:pointer; }
+  #introOverlay.hidden { opacity:0; pointer-events:none; }
+  #introLeaves { position:absolute; inset:0; overflow:hidden; z-index:1; }
+  .intro-leaf { position:absolute; left:0; top:0; animation-name: driftLeaf; animation-timing-function: ease-in-out; animation-fill-mode: forwards; }
+  .intro-leaf svg { display:block; width:100%; height:100%; }
+  @keyframes driftLeaf {
+    0% { transform: translate(var(--start-x), -10vh) rotate(0deg); opacity:0; }
+    12% { opacity:0.9; }
+    100% { transform: translate(var(--end-x), 112vh) rotate(var(--spin)); opacity:0; }
+  }
+  .intro-content { position:relative; z-index:2; text-align:center; padding:0 24px; }
+  .intro-text { font-family: var(--font-display); font-style:italic; font-weight:700; font-size: clamp(1.6rem, 5.5vw, 2.9rem); color: var(--ink); margin:0; animation: introTextIn 1.1s ease both; }
+  .intro-sub { margin-top:16px; font-size:0.9rem; color: var(--ink-soft); animation: introTextIn 1.1s ease 0.3s both; }
+  @keyframes introTextIn { from{ opacity:0; transform: translateY(10px);} to{ opacity:1; transform: translateY(0);} }
+
+  /* ---------- Lock screen ---------- */
+  #lockScreen .modal { max-width:380px; }
+  .lock-error { color: var(--danger); font-size:0.82rem; margin:-4px 0 12px; min-height:1em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body data-theme="day">
+
+<div class="bg-silhouettes" aria-hidden="true">
+  <svg class="sil-sun" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="26"/>
+    <g stroke="var(--accent)" stroke-width="6" stroke-linecap="round">
+      <line x1="60" y1="6" x2="60" y2="20"/>
+      <line x1="60" y1="100" x2="60" y2="114"/>
+      <line x1="6" y1="60" x2="20" y2="60"/>
+      <line x1="100" y1="60" x2="114" y2="60"/>
+      <line x1="20" y1="20" x2="30" y2="30"/>
+      <line x1="90" y1="90" x2="100" y2="100"/>
+      <line x1="100" y1="20" x2="90" y2="30"/>
+      <line x1="20" y1="100" x2="30" y2="90"/>
+    </g>
+  </svg>
+  <svg class="sil-stars" viewBox="0 0 800 260">
+    <defs><path id="starShape" d="M0,-7 L1.6,-1.6 L7,0 L1.6,1.6 L0,7 L-1.6,1.6 L-7,0 L-1.6,-1.6 Z"/></defs>
+    <use href="#starShape" transform="translate(50,40) scale(1.1)"/>
+    <use href="#starShape" transform="translate(140,90) scale(0.7)"/>
+    <use href="#starShape" transform="translate(220,30) scale(0.9)"/>
+    <use href="#starShape" transform="translate(320,110) scale(0.6)"/>
+    <use href="#starShape" transform="translate(410,50) scale(1.2)"/>
+    <use href="#starShape" transform="translate(500,20) scale(0.8)"/>
+    <use href="#starShape" transform="translate(580,100) scale(0.65)"/>
+    <use href="#starShape" transform="translate(660,45) scale(1)"/>
+    <use href="#starShape" transform="translate(730,90) scale(0.75)"/>
+    <use href="#starShape" transform="translate(90,140) scale(0.55)"/>
+    <use href="#starShape" transform="translate(460,150) scale(0.5)"/>
+  </svg>
+  <svg class="sil-rainbow" viewBox="0 0 260 140">
+    <path d="M10,130 A120,120 0 0 1 250,130" fill="none" stroke="rgba(224,168,62,0.45)" stroke-width="12"/>
+    <path d="M26,130 A104,104 0 0 1 234,130" fill="none" stroke="rgba(139,111,203,0.4)" stroke-width="12"/>
+    <path d="M42,130 A88,88 0 0 1 218,130" fill="none" stroke="rgba(232,135,158,0.4)" stroke-width="12"/>
+    <path d="M58,130 A72,72 0 0 1 202,130" fill="none" stroke="rgba(127,176,214,0.4)" stroke-width="12"/>
+  </svg>
+  <svg class="sil-birds1" viewBox="0 0 120 50">
+    <path d="M10 30 Q20 12 30 30 Q20 20 10 30Z"/>
+    <path d="M45 18 Q57 -3 69 18 Q57 6 45 18Z"/>
+    <path d="M85 32 Q95 16 105 32 Q95 22 85 32Z"/>
+  </svg>
+  <svg class="sil-birds2" viewBox="0 0 90 40">
+    <path d="M8 24 Q16 10 24 24 Q16 16 8 24Z"/>
+    <path d="M50 14 Q60 -2 70 14 Q60 6 50 14Z"/>
+  </svg>
+</div>
+
+<div id="introOverlay">
+  <div id="introLeaves" aria-hidden="true"></div>
+  <div class="intro-content">
+    <p class="intro-text">You are here; it's a win already.</p>
+    <p class="intro-sub">Tap anywhere to begin</p>
+  </div>
+</div>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M4 30 Q20 6 36 30" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="4" cy="30" r="3" fill="var(--ink-faint)"/>
+        <circle cx="36" cy="30" r="3.5" fill="var(--accent)"/>
+      </svg>
+      <div class="brand-text">Gap <span class="amp">&amp;</span> Gain</div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="exportBtn" title="Export as PDF" aria-label="Export as PDF">⬇</button>
+      <button class="icon-btn" id="privacyBtn" title="Privacy &amp; lock" aria-label="Privacy and lock">🔓</button>
+      <button class="icon-btn" id="themeToggle" title="Toggle night light" aria-label="Toggle night light">☀️</button>
+    </div>
+  </header>
+
+  <section class="dashboard">
+    <div class="card quote-card">
+      <div class="quote-eyebrow">Today's reflection</div>
+      <p class="quote-text" id="quoteText">Loading…</p>
+      <div class="quote-caption">In the spirit of <em>The Gap and the Gain</em> — Dan Sullivan</div>
+    </div>
+    <div class="card arc-card">
+      <svg class="arc-svg" viewBox="0 0 300 100">
+        <path d="M20,80 Q150,10 280,80" fill="none" stroke="var(--paper-line)" stroke-width="4" stroke-linecap="round"/>
+        <path id="gainProgress" d="M20,80 Q150,10 280,80" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition: stroke-dashoffset 0.8s ease"/>
+        <circle id="gainDot" cx="20" cy="80" r="6" fill="var(--accent)" style="transition: cx 0.8s ease, cy 0.8s ease"/>
+        <text x="20" y="96" text-anchor="start" class="arc-label">THE GAP</text>
+        <text x="280" y="96" text-anchor="end" class="arc-label">THE GAIN</text>
+      </svg>
+      <div class="arc-streak"><span id="streakNum" class="accent">0</span> day streak</div>
+      <div class="arc-caption" id="streakCaption">Save today's entry to begin.</div>
+    </div>
+    <div class="card stats-card">
+      <h3>Your progress</h3>
+      <div class="stat-row"><span>Entries saved</span><span class="stat-num" id="statTotalEntries">0</span></div>
+      <div class="stat-row"><span>Wins captured</span><span class="stat-num" id="statTotalWins">0</span></div>
+      <div class="stat-row"><span>Gratitude moments</span><span class="stat-num" id="statTotalGratitude">0</span></div>
+      <div class="stat-row"><span>Best streak</span><span class="stat-num" id="statBestStreak">0</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card ideas-card">
+      <button class="ideas-toggle" id="ideasToggle" aria-expanded="false">
+        <span>💡 Not sure what counts as a Gain? See ideas</span><span class="history-chevron" id="ideasChevron">▾</span>
+      </button>
+      <div class="ideas-body" id="ideasBody" style="display:none;">
+        <div class="ideas-col">
+          <h4>Trivial, everyday things</h4>
+          <ul>
+            <li>You got out of bed and started the day anyway.</li>
+            <li>You cooked something instead of skipping the meal.</li>
+            <li>You laughed at something, even briefly.</li>
+            <li>You got outside for a few minutes.</li>
+            <li>You replied to a message you'd been putting off.</li>
+          </ul>
+        </div>
+        <div class="ideas-col">
+          <h4>Things we take for granted</h4>
+          <ul>
+            <li>Clean water whenever you wanted it.</li>
+            <li>A place to sleep that was safe and dry.</li>
+            <li>Being able to walk, see, hear, or move freely.</li>
+            <li>Someone who checked in on you, even briefly.</li>
+            <li>Electricity and light staying on all day.</li>
+          </ul>
+        </div>
+        <div class="ideas-col">
+          <h4>Small achievements</h4>
+          <ul>
+            <li>You finished something you'd been avoiding.</li>
+            <li>You learned or understood something new.</li>
+            <li>You helped someone without being asked.</li>
+            <li>You kept a promise you made to yourself.</li>
+            <li>You handled a hard moment better than last time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><h2>Today's entry</h2><span class="date-tag" id="todayDateLabel"></span></div>
+    <div class="ledger-card" id="todayLedger"></div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>History</h2>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" id="calPrev" type="button" aria-label="Previous month">‹</button>
+        <span class="date-tag" id="calMonthLabel"></span>
+        <button class="cal-nav-btn" id="calNext" type="button" aria-label="Next month">›</button>
+      </div>
+    </div>
+    <div class="card calendar-card">
+      <div class="cal-weekdays">
+        <span class="cal-weekday">Su</span><span class="cal-weekday">Mo</span><span class="cal-weekday">Tu</span><span class="cal-weekday">We</span><span class="cal-weekday">Th</span><span class="cal-weekday">Fr</span><span class="cal-weekday">Sa</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="calendar-detail" id="calendarDetail"></div>
+    </div>
+  </section>
+
+  <div class="footnote">Fully offline. Everything you write stays on this device and is never sent anywhere.</div>
+</div>
+
+<div class="modal-overlay hidden" id="exportModal">
+  <div class="modal">
+    <h3>Export to PDF</h3>
+    <p class="sub">Choose what to include, then download it directly as a PDF file.</p>
+    <div class="radio-row">
+      <label class="radio-opt"><input type="radio" name="exportScope" value="today" checked> Just today's entry</label>
+      <label class="radio-opt"><input type="radio" name="exportScope" value="range"> A date range I pick</label>
+      <label class="radio-opt"><input type="radio" name="exportScope" value="all"> My entire history</label>
+    </div>
+    <div class="date-range-row hidden" id="dateRangeRow"><input type="date" id="rangeFrom" class="text-input" style="margin:0;"><input type="date" id="rangeTo" class="text-input" style="margin:0;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="clearDataBtn">Clear all data</button>
+      <div style="display:flex; gap:8px;"><button class="btn btn-ghost" id="closeModalBtn">Cancel</button><button class="btn btn-primary" id="downloadPdfBtn">Download PDF</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="privacyModal">
+  <div class="modal">
+    <h3>Privacy &amp; lock</h3>
+    <div id="privacyModalBody"></div>
+    <div class="modal-actions" style="justify-content:flex-end;"><button class="btn btn-ghost" id="closePrivacyBtn">Close</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="lockScreen">
+  <div class="modal">
+    <h3>Journal is locked</h3>
+    <p class="sub">Enter your passphrase to unlock your entries.</p>
+    <input type="password" id="lockScreenPass" class="text-input" placeholder="Passphrase">
+    <div class="lock-error" id="lockScreenError"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="lockScreenForgot">Forgot passphrase</button>
+      <button class="btn btn-primary" id="lockScreenSubmit">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+(function(){
+  "use strict";
+
+  var HAS_IDB = (typeof window !== 'undefined' && !!window.indexedDB);
+  var HAS_CRYPTO = (typeof window !== 'undefined' && !!(window.crypto && window.crypto.subtle));
+  var DB_NAME = 'gapgain-journal-db', STORE = 'kv';
+  var cryptoKey = null;
+  var privacyMode = 'idle';
+
+  var FIELDS = [
+    { key:'winsToday', label:'3 Wins for Today', icon:'✓', placeholderDefault:'Something that went well today…',
+      hint:'Anything that went well today, however small. A task finished, a good conversation, a meal you enjoyed, or just getting through a hard day counts as a win.' },
+    { key:'winsTomorrow', label:'3 Wins for Tomorrow', icon:'→', placeholderDefault:'Something to feel good about tomorrow…',
+      hint:'Something you want to happen tomorrow, or a small plan that will make tomorrow better. Naming it tonight makes it easier to actually do.' },
+    { key:'gratitude', label:'3 Gratitude Entries', icon:'♥', placeholderDefault:'Something you\'re grateful for…',
+      hint:'A person, comfort, ability, or moment you\'re thankful for right now. It doesn\'t need to be big — ordinary things count too.' }
+  ];
+
+  var QUOTES = [
+    "Measure yourself against yesterday's version of you, not against a horizon you'll never quite reach.",
+    "The gap is where ambition lives. The gain is where gratitude lives. You need both — but you rest in only one.",
+    "Progress is easy to miss when you're standing in the middle of it. Tonight, look back further than usual.",
+    "An ideal is a moving target by design. Your last year, however, holds still long enough to be measured.",
+    "Three small wins today are worth more than one imagined win you haven't had yet.",
+    "Gratitude doesn't deny the hard parts of the day. It just refuses to let them be the whole story.",
+    "The person who only counts what's missing will always feel behind, no matter how far they've come.",
+    "Tomorrow's wins start as tonight's intentions. Name three, and you've already begun.",
+    "Comparing forward keeps you reaching. Comparing backward lets you notice you already are someone new.",
+    "A win doesn't need to be dramatic to count. Small and true beats big and imagined.",
+    "The gap tells you what's left to build. The gain reminds you that you're capable of building it.",
+    "What felt impossible a year ago might be ordinary to you now — that's worth writing down.",
+    "Confidence is built less by reaching goals and more by noticing every time you already have.",
+    "Gratitude is a discipline of attention, not a feeling you wait to arrive.",
+    "If today felt like a gap kind of day, look for the gain hiding inside it anyway.",
+    "The distance between where you started and where you are is the only score that's actually true.",
+    "Setting tomorrow's wins tonight turns hope into a plan you can act on.",
+    "You are allowed to want more and be proud of what you have — both at once.",
+    "Every entry you write is evidence against the story that you haven't moved at all.",
+    "The gain isn't the absence of struggle. It's the presence of proof that you've handled struggle before.",
+    "Three grateful sentences a night, repeated for a year, quietly rewrites how a life feels to live.",
+    "Ambition without reflection burns you out. Reflection without ambition leaves you standing still. Tonight, do both.",
+    "The most reliable measure of growth is a comparison only you have the data for.",
+    "Naming a win for tomorrow is a small act of trust in the person you'll be by then.",
+    "Some days the gain is a big milestone. Most days it's just showing up again — count that too.",
+    "You don't need permission to be proud of small progress. Write it down like it matters, because it does.",
+    "A gratitude practice doesn't erase what's hard. It keeps what's good from going unnoticed.",
+    "Look at today the way you'd look back on it in ten years — with more kindness than judgment.",
+    "The gap keeps you moving forward. The gain is what makes the forward movement feel worth it.",
+    "Tonight's three lines are tomorrow's evidence that you were paying attention to your own life."
+  ];
+
+  var state = { theme:'day', entries:{}, todayKey:'', lock:{enabled:false}, calendarMonth:new Date(), selectedDate:null };
+
+  // ---------- Utilities ----------
+  function pad(n){ return n<10?'0'+n:''+n; }
+  function toDateKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function keyToDate(key){ var p=key.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+  function formatDateLabel(key){ return keyToDate(key).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}); }
+  function formatDateShort(key){ return keyToDate(key).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
+  function dayOfYear(d){ var start=new Date(d.getFullYear(),0,0); return Math.floor((d-start)/86400000); }
+  function emptyEntry(){ return { winsToday:['','',''], winsTomorrow:['','',''], gratitude:['','',''] }; }
+  function hasContent(e){ if(!e) return false; return [].concat(e.winsToday,e.winsTomorrow,e.gratitude).some(function(v){ return v && v.trim()!==''; }); }
+  function escapeAttr(str){ return String(str||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function defaultThemeByHour(){ var h=new Date().getHours(); return (h>=18||h<6)?'night':'day'; }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showToast(msg, isError){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = isError ? 'show error' : 'show';
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ t.className = t.className.replace('show','').trim(); }, 2800);
+  }
+
+  // ---------- IndexedDB wrapper ----------
+  function openDB(){
+    return new Promise(function(resolve,reject){
+      var req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = function(e){ var db=e.target.result; if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE); };
+      req.onsuccess = function(e){ resolve(e.target.result); };
+      req.onerror = function(e){ reject(e.target.error); };
+    });
+  }
+  function dbGet(key){ return openDB().then(function(db){ return new Promise(function(resolve,reject){ var tx=db.transaction(STORE,'readonly'); var req=tx.objectStore(STORE).get(key); req.onsuccess=function(){resolve(req.result);}; req.onerror=function(){reject(req.error);}; }); }); }
+  function dbSet(key,value){ return openDB().then(function(db){ return new Promise(function(resolve,reject){ var tx=db.transaction(STORE,'readwrite'); tx.objectStore(STORE).put(value,key); tx.oncomplete=function(){resolve(true);}; tx.onerror=function(){reject(tx.error);}; }); }); }
+  function dbDelete(key){ return openDB().then(function(db){ return new Promise(function(resolve,reject){ var tx=db.transaction(STORE,'readwrite'); tx.objectStore(STORE).delete(key); tx.oncomplete=function(){resolve(true);}; tx.onerror=function(){reject(tx.error);}; }); }); }
+  function dbListKeys(prefix){ return openDB().then(function(db){ return new Promise(function(resolve,reject){ var tx=db.transaction(STORE,'readonly'); var store=tx.objectStore(STORE); var keys=[]; var req = store.openKeyCursor ? store.openKeyCursor() : store.openCursor(); req.onsuccess=function(e){ var cur=e.target.result; if(cur){ if(!prefix || String(cur.key).indexOf(prefix)===0) keys.push(cur.key); cur.continue(); } else resolve(keys); }; req.onerror=function(){reject(req.error);}; }); }); }
+  function dbClearAll(){ return openDB().then(function(db){ return new Promise(function(resolve,reject){ var tx=db.transaction(STORE,'readwrite'); tx.objectStore(STORE).clear(); tx.oncomplete=function(){resolve(true);}; tx.onerror=function(){reject(tx.error);}; }); }); }
+
+  // ---------- Crypto helpers ----------
+  function bytesToBase64(bytes){ var bin=''; for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]); return btoa(bin); }
+  function base64ToBytes(b64){ var bin=atob(b64); var bytes=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return bytes; }
+  function randomBytesB64(n){ var a=new Uint8Array(n); crypto.getRandomValues(a); return bytesToBase64(a); }
+  async function deriveKey(passphrase, saltB64){
+    var enc = new TextEncoder();
+    var salt = base64ToBytes(saltB64);
+    var keyMaterial = await crypto.subtle.importKey('raw', enc.encode(passphrase), {name:'PBKDF2'}, false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:150000, hash:'SHA-256'}, keyMaterial, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  }
+  async function encryptString(key, plaintext){
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var enc = new TextEncoder();
+    var ct = await crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, key, enc.encode(plaintext));
+    return { iv: bytesToBase64(iv), data: bytesToBase64(new Uint8Array(ct)) };
+  }
+  async function decryptString(key, payload){
+    var iv = base64ToBytes(payload.iv);
+    var data = base64ToBytes(payload.data);
+    var pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:iv}, key, data);
+    return new TextDecoder().decode(pt);
+  }
+
+  // ---------- Settings / entries persistence ----------
+  async function loadSettingsFromDb(){
+    try {
+      var raw = await dbGet('settings');
+      if(raw){ var parsed = JSON.parse(raw); state.theme = parsed.theme || defaultThemeByHour(); state.lock = parsed.lock || {enabled:false}; return; }
+    } catch(e){}
+    state.theme = defaultThemeByHour();
+    state.lock = {enabled:false};
+  }
+  async function saveSettingsToDb(){
+    try { await dbSet('settings', JSON.stringify({ theme: state.theme, lock: state.lock })); } catch(e){}
+  }
+  async function loadAllEntries(){
+    var out = {};
+    if(!HAS_IDB) return out;
+    try {
+      var keys = await dbListKeys('entry:');
+      for(var i=0;i<keys.length;i++){
+        var raw = await dbGet(keys[i]);
+        if(!raw) continue;
+        try {
+          var parsed = JSON.parse(raw);
+          var data;
+          if(parsed && parsed.enc){
+            if(!cryptoKey) continue;
+            data = JSON.parse(await decryptString(cryptoKey, parsed));
+          } else { data = parsed; }
+          out[keys[i].slice(6)] = data;
+        } catch(e){ /* skip unreadable record */ }
+      }
+    } catch(e){ showToast('Could not load saved entries.', true); }
+    return out;
+  }
+  async function persistEntry(dateKey){
+    var data = state.entries[dateKey];
+    if(!HAS_IDB) return true;
+    try {
+      var payloadStr;
+      if(state.lock.enabled && cryptoKey){
+        var enc = await encryptString(cryptoKey, JSON.stringify(data));
+        enc.enc = true;
+        payloadStr = JSON.stringify(enc);
+      } else { payloadStr = JSON.stringify(data); }
+      await dbSet('entry:'+dateKey, payloadStr);
+      return true;
+    } catch(e){ showToast('Could not save — please try again.', true); return false; }
+  }
+  async function fullReset(){
+    try { await dbClearAll(); } catch(e){ showToast('Could not clear data.', true); return; }
+    cryptoKey = null;
+    state.theme = defaultThemeByHour();
+    state.lock = {enabled:false};
+    state.entries = {}; state.entries[state.todayKey] = emptyEntry();
+    applyTheme(); updatePrivacyIcon();
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('privacyModal').classList.add('hidden');
+    document.getElementById('exportModal').classList.add('hidden');
+    renderAll();
+    showToast('All data cleared.');
+  }
+
+  // ---------- Lock management ----------
+  async function enableLock(passphrase){
+    var salt = randomBytesB64(16);
+    var key = await deriveKey(passphrase, salt);
+    var check = await encryptString(key, 'gapgain-check');
+    var keys = await dbListKeys('entry:');
+    for(var i=0;i<keys.length;i++){
+      var raw = await dbGet(keys[i]);
+      if(!raw) continue;
+      var data = JSON.parse(raw);
+      var enc = await encryptString(key, JSON.stringify(data));
+      enc.enc = true;
+      await dbSet(keys[i], JSON.stringify(enc));
+    }
+    cryptoKey = key;
+    state.lock = { enabled:true, salt:salt, check:check };
+    await saveSettingsToDb();
+  }
+  async function verifyPassphrase(passphrase){
+    var key = await deriveKey(passphrase, state.lock.salt);
+    try {
+      var plain = await decryptString(key, state.lock.check);
+      if(plain === 'gapgain-check') return key;
+    } catch(e){}
+    return null;
+  }
+  async function changePassphrase(oldPass, newPass){
+    var oldKey = await verifyPassphrase(oldPass);
+    if(!oldKey) return false;
+    var salt = randomBytesB64(16);
+    var newKey = await deriveKey(newPass, salt);
+    var check = await encryptString(newKey, 'gapgain-check');
+    var keys = await dbListKeys('entry:');
+    for(var i=0;i<keys.length;i++){
+      var raw = await dbGet(keys[i]);
+      if(!raw) continue;
+      var parsed = JSON.parse(raw);
+      var plaintext = parsed.enc ? await decryptString(oldKey, parsed) : raw;
+      var enc = await encryptString(newKey, plaintext);
+      enc.enc = true;
+      await dbSet(keys[i], JSON.stringify(enc));
+    }
+    cryptoKey = newKey;
+    state.lock = { enabled:true, salt:salt, check:check };
+    await saveSettingsToDb();
+    return true;
+  }
+  async function removeLock(passphrase){
+    var key = await verifyPassphrase(passphrase);
+    if(!key) return false;
+    var keys = await dbListKeys('entry:');
+    for(var i=0;i<keys.length;i++){
+      var raw = await dbGet(keys[i]);
+      if(!raw) continue;
+      var parsed = JSON.parse(raw);
+      if(parsed.enc){
+        var plaintext = await decryptString(key, parsed);
+        await dbSet(keys[i], plaintext);
+      }
+    }
+    cryptoKey = null;
+    state.lock = { enabled:false };
+    await saveSettingsToDb();
+    return true;
+  }
+
+  // ---------- Rendering ----------
+  function ledgerFieldsHTML(dateKey){
+    var data = state.entries[dateKey] || emptyEntry();
+    return FIELDS.map(function(f){
+      var lines = [0,1,2].map(function(i){
+        var val = data[f.key][i] || '';
+        return '<label class="line"><span class="line-index">'+(i+1)+'</span><input type="text" data-date="'+escapeAttr(dateKey)+'" data-field="'+f.key+'" data-idx="'+i+'" value="'+escapeAttr(val)+'" placeholder="'+escapeAttr(f.placeholderDefault)+'"></label>';
+      }).join('');
+      return '<div class="ledger-block"><div class="ledger-head"><span class="ledger-icon">'+f.icon+'</span><h3>'+f.label+'</h3>'+
+        '<button type="button" class="info-btn" data-infotoggle="1" aria-label="What can I write here?">ⓘ</button></div>'+
+        '<div class="info-hint">'+escapeAttr(f.hint)+'</div>'+
+        '<div class="lines">'+lines+'</div></div>';
+    }).join('');
+  }
+  function renderQuote(){ var idx = dayOfYear(new Date()) % QUOTES.length; document.getElementById('quoteText').textContent = '"' + QUOTES[idx] + '"'; }
+  function computeStreak(){
+    var streak=0, d=new Date(), key=toDateKey(d);
+    if(!hasContent(state.entries[key])) d.setDate(d.getDate()-1);
+    while(true){ key=toDateKey(d); if(hasContent(state.entries[key])){ streak++; d.setDate(d.getDate()-1); } else break; }
+    return streak;
+  }
+  function bezierPoint(t){
+    var p0={x:20,y:80}, p1={x:150,y:10}, p2={x:280,y:80};
+    return { x:(1-t)*(1-t)*p0.x+2*(1-t)*t*p1.x+t*t*p2.x, y:(1-t)*(1-t)*p0.y+2*(1-t)*t*p1.y+t*t*p2.y };
+  }
+  function renderStreak(){
+    var streak = computeStreak(); var percent = Math.min(streak/21,1);
+    document.getElementById('streakNum').textContent = streak;
+    document.getElementById('gainProgress').setAttribute('stroke-dashoffset', String(100-percent*100));
+    var pt = bezierPoint(percent);
+    document.getElementById('gainDot').setAttribute('cx', pt.x.toFixed(1));
+    document.getElementById('gainDot').setAttribute('cy', pt.y.toFixed(1));
+    var caption = document.getElementById('streakCaption');
+    if(streak===0) caption.textContent = "Save today's entry to begin.";
+    else if(streak<21) caption.textContent = streak+(streak===1?' day':' days')+' toward living in the Gain.';
+    else caption.textContent = "You're living in the Gain. Keep the streak going.";
+  }
+  function renderTodayLedger(){
+    document.getElementById('todayDateLabel').textContent = formatDateLabel(state.todayKey);
+    document.getElementById('todayLedger').innerHTML = ledgerFieldsHTML(state.todayKey) +
+      '<div class="entry-actions"><button class="btn btn-primary" data-save="'+state.todayKey+'">Save entry</button><span class="save-hint">You can edit this anytime.</span></div>';
+  }
+  function daysInMonth(y,m){ return new Date(y, m+1, 0).getDate(); }
+  function renderCalendar(){
+    var y = state.calendarMonth.getFullYear(), m = state.calendarMonth.getMonth();
+    document.getElementById('calMonthLabel').textContent = state.calendarMonth.toLocaleDateString(undefined,{ month:'long', year:'numeric' });
+    var firstWeekday = new Date(y,m,1).getDay();
+    var total = daysInMonth(y,m);
+    var cells = '';
+    for(var i=0;i<firstWeekday;i++) cells += '<span class="cal-day-empty"></span>';
+    for(var d=1; d<=total; d++){
+      var dk = toDateKey(new Date(y,m,d));
+      var entryHas = hasContent(state.entries[dk]);
+      var isToday = dk === state.todayKey;
+      var isSelected = dk === state.selectedDate;
+      var cls = 'cal-day' + (entryHas?' has-entry':'') + (isToday?' is-today':'') + (isSelected?' is-selected':'');
+      var clickable = entryHas || isToday;
+      cells += '<button type="button" class="'+cls+'" data-caldate="'+dk+'" '+(clickable?'':'disabled')+'>'+d+'</button>';
+    }
+    document.getElementById('calGrid').innerHTML = cells;
+    renderCalendarDetail();
+  }
+  function renderCalendarDetail(){
+    var panel = document.getElementById('calendarDetail');
+    if(!state.selectedDate){
+      panel.innerHTML = '<div class="calendar-detail-empty">Tap a highlighted day above to view or edit that entry.</div>';
+      return;
+    }
+    panel.innerHTML = ledgerFieldsHTML(state.selectedDate) +
+      '<div class="entry-actions"><button class="btn btn-primary" data-save="'+state.selectedDate+'">Save changes</button><button class="btn btn-ghost" data-closecal="1">Close</button></div>';
+  }
+  function computeBestStreak(){
+    var dates = Object.keys(state.entries).filter(function(k){ return hasContent(state.entries[k]); }).sort();
+    if(dates.length===0) return 0;
+    var best=1, run=1;
+    for(var i=1;i<dates.length;i++){
+      var diffDays = Math.round((keyToDate(dates[i]) - keyToDate(dates[i-1])) / 86400000);
+      if(diffDays===1){ run++; if(run>best) best=run; } else if(diffDays!==0){ run=1; }
+    }
+    return best;
+  }
+  function renderStats(){
+    var dates = Object.keys(state.entries).filter(function(k){ return hasContent(state.entries[k]); });
+    var totalWins=0, totalGrat=0;
+    dates.forEach(function(k){
+      var e = state.entries[k];
+      totalWins += e.winsToday.filter(function(v){return v&&v.trim();}).length;
+      totalWins += e.winsTomorrow.filter(function(v){return v&&v.trim();}).length;
+      totalGrat += e.gratitude.filter(function(v){return v&&v.trim();}).length;
+    });
+    document.getElementById('statTotalEntries').textContent = dates.length;
+    document.getElementById('statTotalWins').textContent = totalWins;
+    document.getElementById('statTotalGratitude').textContent = totalGrat;
+    document.getElementById('statBestStreak').textContent = computeBestStreak();
+  }
+  function renderAll(){ renderQuote(); renderStreak(); renderStats(); renderTodayLedger(); renderCalendar(); }
+  function applyTheme(){
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('themeToggle').textContent = state.theme==='night' ? '🌙' : '☀️';
+  }
+  function updatePrivacyIcon(){
+    document.getElementById('privacyBtn').textContent = (state.lock && state.lock.enabled) ? '🔒' : '🔓';
+  }
+
+  // ---------- Privacy modal ----------
+  function renderPrivacyModal(){
+    var body = document.getElementById('privacyModalBody');
+    if(!HAS_CRYPTO){
+      body.innerHTML = '<p class="sub">Passphrase lock isn\'t available in this browser for local files. Your entries are still fully offline and never leave this device — try Chrome or Firefox if you\'d like the extra lock.</p>';
+      return;
+    }
+    if(!state.lock.enabled){
+      body.innerHTML = '<p class="sub">Add a passphrase to encrypt your entries on this device. Nothing is ever sent anywhere — this only protects against someone else opening this file on your computer.</p>'+
+        '<input type="password" id="lockNewPass" class="text-input" placeholder="New passphrase">'+
+        '<input type="password" id="lockNewPassConfirm" class="text-input" placeholder="Confirm passphrase">'+
+        '<div style="display:flex; justify-content:flex-end;"><button class="btn btn-primary" id="lockEnableBtn">Enable lock</button></div>';
+      return;
+    }
+    if(privacyMode==='change'){
+      body.innerHTML = '<p class="sub">Change your passphrase.</p>'+
+        '<input type="password" id="lockCurrentPass" class="text-input" placeholder="Current passphrase">'+
+        '<input type="password" id="lockChangeNewPass" class="text-input" placeholder="New passphrase">'+
+        '<input type="password" id="lockChangeNewPassConfirm" class="text-input" placeholder="Confirm new passphrase">'+
+        '<div class="lock-error" id="privacyError"></div>'+
+        '<div style="display:flex; justify-content:flex-end; gap:8px;"><button class="btn btn-ghost" id="lockCancelBtn">Cancel</button><button class="btn btn-primary" id="lockChangeSubmitBtn">Update</button></div>';
+      return;
+    }
+    if(privacyMode==='remove'){
+      body.innerHTML = '<p class="sub">Enter your passphrase to remove the lock. Entries will be stored unencrypted afterward.</p>'+
+        '<input type="password" id="lockRemoveCurrentPass" class="text-input" placeholder="Current passphrase">'+
+        '<div class="lock-error" id="privacyError"></div>'+
+        '<div style="display:flex; justify-content:flex-end; gap:8px;"><button class="btn btn-ghost" id="lockCancelBtn">Cancel</button><button class="btn btn-danger" id="lockRemoveSubmitBtn">Remove lock</button></div>';
+      return;
+    }
+    body.innerHTML = '<p class="sub">🔒 Your entries are encrypted on this device. If you forget your passphrase, entries can\'t be recovered.</p>'+
+      '<div style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn btn-ghost" id="lockChangeBtn">Change passphrase</button><button class="btn btn-danger" id="lockRemoveBtn">Remove lock</button></div>';
+  }
+
+  // ---------- Confetti ----------
+  function fireConfetti(){
+    if(reduceMotion) return;
+    var canvas = document.getElementById('confettiCanvas'); var ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    var colors = ['#E4794F','#C85A34','#F6DFC6','#8FA377','#E8A672'];
+    var particles = []; var count = 130;
+    for(var i=0;i<count;i++){
+      particles.push({ x: canvas.width/2+(Math.random()-0.5)*Math.min(300,canvas.width*0.4), y: canvas.height*0.28, vx:(Math.random()-0.5)*8, vy:Math.random()*-7-3, size:Math.random()*6+4, color:colors[Math.floor(Math.random()*colors.length)], rotation:Math.random()*360, rotSpeed:(Math.random()-0.5)*14, gravity:0.22 });
+    }
+    var frame=0;
+    function animate(){
+      frame++; ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(function(p){ p.vy+=p.gravity; p.x+=p.vx; p.y+=p.vy; p.rotation+=p.rotSpeed; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rotation*Math.PI/180); ctx.fillStyle=p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6); ctx.restore(); });
+      if(frame<120) requestAnimationFrame(animate); else ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+    animate();
+  }
+
+  // ---------- Print export ----------
+  // ---------- PDF generation (no window.print — builds a real PDF file directly) ----------
+  var PDF_PAGE_W = 595, PDF_PAGE_H = 842, PDF_MARGIN = 54, PDF_CONTENT_W = PDF_PAGE_W - PDF_MARGIN*2;
+  var WIN1252_MAP = {0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2013:0x96,0x2014:0x97,0x2026:0x85,0x2022:0x95,0x20AC:0x80};
+  function charToByte(cp){
+    if(cp>=0x20 && cp<=0x7E) return cp;
+    if(cp>=0xA0 && cp<=0xFF) return cp;
+    if(WIN1252_MAP[cp]) return WIN1252_MAP[cp];
+    return 0x3F;
+  }
+  function helvCharWidth(byte){
+    if(byte===32||byte===46||byte===44) return 278;
+    if(byte>=48 && byte<=57) return 556;
+    if(byte>=65 && byte<=90) return 667;
+    if(byte>=97 && byte<=122){
+      if(byte===105||byte===108||byte===106) return 222;
+      if(byte===109||byte===119) return 800;
+      return 520;
+    }
+    return 556;
+  }
+  function measurePdfText(text, size, bold){
+    var total = 0;
+    for(var i=0;i<text.length;i++) total += helvCharWidth(charToByte(text.codePointAt(i)));
+    var w = total/1000*size;
+    return bold ? w*1.08 : w;
+  }
+  function wrapPdfLine(text, size, maxWidth, bold){
+    var words = String(text).split(' ');
+    var lines = [], current = '';
+    words.forEach(function(word){
+      var test = current ? current+' '+word : word;
+      if(!current || measurePdfText(test, size, bold) <= maxWidth){ current = test; }
+      else { lines.push(current); current = word; }
+    });
+    if(current) lines.push(current);
+    return lines;
+  }
+  function pdfEscape(text){
+    var out = '';
+    for(var i=0;i<text.length;i++){
+      var cp = text.codePointAt(i);
+      if(cp > 0xFFFF) i++;
+      var byte = charToByte(cp);
+      var ch = String.fromCharCode(byte);
+      out += (byte===0x28||byte===0x29||byte===0x5C) ? ('\\'+ch) : ch;
+    }
+    return out;
+  }
+  function buildPdfPages(keys){
+    var pages = [[]];
+    var y = PDF_PAGE_H - PDF_MARGIN;
+    function ensureSpace(lh){ if(y - lh < PDF_MARGIN){ pages.push([]); y = PDF_PAGE_H - PDF_MARGIN; } }
+    function addLine(text, size, bold, indent){
+      indent = indent || 0;
+      ensureSpace(size*1.3);
+      pages[pages.length-1].push({ text:text, size:size, bold:!!bold, x:PDF_MARGIN+indent, y:y });
+      y -= size*1.3;
+    }
+    function addWrapped(text, size, bold, indent){
+      indent = indent || 0;
+      var maxW = (PDF_CONTENT_W - indent) * 0.96;
+      wrapPdfLine(text, size, maxW, bold).forEach(function(ln){ addLine(ln, size, bold, indent); });
+    }
+    addLine('Gap & Gain \u2014 Journal', 18, true);
+    addLine('Exported ' + new Date().toLocaleDateString(), 10, false);
+    y -= 8;
+    keys.forEach(function(dateKey){
+      ensureSpace(30);
+      y -= 6;
+      addLine(formatDateLabel(dateKey), 13, true);
+      y -= 2;
+      FIELDS.forEach(function(f){
+        addLine(f.label, 11, true);
+        state.entries[dateKey][f.key].forEach(function(v, idx){
+          var t = (v && v.trim()) ? v : '\u2014';
+          addWrapped((idx+1)+'. '+t, 11, false, 10);
+        });
+        y -= 6;
+      });
+      y -= 8;
+    });
+    return pages;
+  }
+  function buildPdfDocument(pages){
+    var bodies = [];
+    function addObj(body){ bodies.push(body); return bodies.length; }
+    var fontRegular = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    var fontBold = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    var pagesObjNum = addObj('PLACEHOLDER');
+    var pageObjNums = [];
+    pages.forEach(function(items){
+      var lines = items.map(function(it){
+        var fontRef = it.bold ? '/F2' : '/F1';
+        return 'BT '+fontRef+' '+it.size+' Tf 1 0 0 1 '+it.x.toFixed(2)+' '+it.y.toFixed(2)+' Tm ('+pdfEscape(it.text)+') Tj ET';
+      });
+      var stream = lines.join('\n');
+      var contentObj = addObj('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
+      var pageObj = addObj('<< /Type /Page /Parent '+pagesObjNum+' 0 R /MediaBox [0 0 '+PDF_PAGE_W+' '+PDF_PAGE_H+'] /Resources << /Font << /F1 '+fontRegular+' 0 R /F2 '+fontBold+' 0 R >> >> /Contents '+contentObj+' 0 R >>');
+      pageObjNums.push(pageObj);
+    });
+    bodies[pagesObjNum-1] = '<< /Type /Pages /Kids ['+pageObjNums.map(function(n){ return n+' 0 R'; }).join(' ')+'] /Count '+pageObjNums.length+' >>';
+    var catalogObj = addObj('<< /Type /Catalog /Pages '+pagesObjNum+' 0 R >>');
+
+    var out = '%PDF-1.4\n';
+    var offsets = [0];
+    for(var i=0;i<bodies.length;i++){
+      offsets[i+1] = out.length;
+      out += (i+1)+' 0 obj\n'+bodies[i]+'\nendobj\n';
+    }
+    var xrefOffset = out.length;
+    out += 'xref\n0 '+(bodies.length+1)+'\n0000000000 65535 f \n';
+    for(var j=1;j<=bodies.length;j++){
+      var s = ''+offsets[j];
+      while(s.length<10) s = '0'+s;
+      out += s+' 00000 n \n';
+    }
+    out += 'trailer\n<< /Size '+(bodies.length+1)+' /Root '+catalogObj+' 0 R >>\nstartxref\n'+xrefOffset+'\n%%EOF';
+    return out;
+  }
+  function stringToBytes(str){
+    var arr = new Uint8Array(str.length);
+    for(var i=0;i<str.length;i++) arr[i] = str.charCodeAt(i) & 0xFF;
+    return arr;
+  }
+  function exportPDF(scope, from, to){
+    var allKeys = Object.keys(state.entries).filter(function(k){ return hasContent(state.entries[k]); });
+    var keys;
+    if(scope==='today') keys = allKeys.filter(function(k){ return k===state.todayKey; });
+    else if(scope==='range') keys = allKeys.filter(function(k){ return k>=from && k<=to; });
+    else keys = allKeys.slice();
+    keys.sort();
+    if(keys.length===0){ showToast('No entries found for that selection.', true); return; }
+    try {
+      var pdfString = buildPdfDocument(buildPdfPages(keys));
+      var blob = new Blob([stringToBytes(pdfString)], { type:'application/pdf' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'gap-and-gain-journal-'+scope+'-'+toDateKey(new Date())+'.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      document.getElementById('exportModal').classList.add('hidden');
+      showToast('PDF downloaded.');
+    } catch(e){
+      showToast('Could not generate the PDF — please try again.', true);
+    }
+  }
+
+  // ---------- Intro overlay ----------
+  var LEAF_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2C6 6 4 12 6 18C10 20 16 18 18 12C16 6 12 2 12 2Z"/></svg>';
+  var PETAL_SVG = '<svg viewBox="0 0 24 24"><path d="M12 3c3 3 3 7 0 10-3-3-3-7 0-10Z"/><circle cx="12" cy="12" r="2.4"/></svg>';
+  function spawnIntroLeaves(){
+    if(reduceMotion) return;
+    var container = document.getElementById('introLeaves');
+    var shapes = [LEAF_SVG, PETAL_SVG];
+    var count = 16;
+    for(var i=0;i<count;i++){
+      var el = document.createElement('div');
+      el.className = 'intro-leaf';
+      el.innerHTML = shapes[i%2];
+      var startX = (Math.random()*100).toFixed(1)+'vw';
+      var endX = Math.max(0, Math.min(100, parseFloat(startX)+(Math.random()*30-15))).toFixed(1)+'vw';
+      el.style.setProperty('--start-x', startX);
+      el.style.setProperty('--end-x', endX);
+      el.style.setProperty('--spin', (Math.random()*300-150).toFixed(0)+'deg');
+      var size = 14+Math.random()*16;
+      el.style.width = size+'px'; el.style.height = size+'px';
+      el.style.color = (i%2===0) ? 'var(--leaf)' : 'var(--accent)';
+      var svgEl = el.querySelector('svg'); svgEl.setAttribute('fill','currentColor');
+      var duration = (3.4+Math.random()*2.4).toFixed(2)+'s';
+      var delay = (Math.random()*1.6).toFixed(2)+'s';
+      el.style.animationDuration = duration; el.style.animationDelay = delay;
+      container.appendChild(el);
+    }
+  }
+  var introTimer;
+  function dismissIntro(){
+    clearTimeout(introTimer);
+    var overlay = document.getElementById('introOverlay');
+    if(overlay.classList.contains('hidden')) return;
+    overlay.classList.add('hidden');
+    setTimeout(function(){ if(overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 900);
+    proceedAfterIntro();
+  }
+
+  // ---------- Event wiring ----------
+  document.addEventListener('input', function(e){
+    var t = e.target;
+    if(t.matches('input[data-field]')){
+      var dateKey = t.getAttribute('data-date'), field = t.getAttribute('data-field'), idx = parseInt(t.getAttribute('data-idx'),10);
+      if(!state.entries[dateKey]) state.entries[dateKey] = emptyEntry();
+      state.entries[dateKey][field][idx] = t.value;
+    }
+  });
+
+  document.addEventListener('click', async function(e){
+    var saveBtn = e.target.closest('[data-save]');
+    if(saveBtn){
+      var dateKey = saveBtn.getAttribute('data-save');
+      var ok = await persistEntry(dateKey);
+      if(ok){ fireConfetti(); showToast('Entry saved.'); renderStreak(); renderStats(); renderCalendar(); }
+      return;
+    }
+    var toggle = e.target.closest('[data-toggle]');
+    if(toggle){ toggle.closest('.history-row').classList.toggle('open'); return; }
+
+    var infoBtn = e.target.closest('[data-infotoggle]');
+    if(infoBtn){
+      var hintEl = infoBtn.closest('.ledger-head').nextElementSibling;
+      if(hintEl && hintEl.classList.contains('info-hint')) hintEl.classList.toggle('open');
+      return;
+    }
+
+    var calBtn = e.target.closest('[data-caldate]');
+    if(calBtn){
+      var dk = calBtn.getAttribute('data-caldate');
+      if(dk === state.todayKey && !calBtn.classList.contains('has-entry')){
+        document.getElementById('todayLedger').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block:'start' });
+        return;
+      }
+      state.selectedDate = (state.selectedDate === dk) ? null : dk;
+      renderCalendar();
+      return;
+    }
+    if(e.target.id==='calPrev'){ state.calendarMonth = new Date(state.calendarMonth.getFullYear(), state.calendarMonth.getMonth()-1, 1); state.selectedDate=null; renderCalendar(); return; }
+    if(e.target.id==='calNext'){ state.calendarMonth = new Date(state.calendarMonth.getFullYear(), state.calendarMonth.getMonth()+1, 1); state.selectedDate=null; renderCalendar(); return; }
+    if(e.target.closest('[data-closecal]')){ state.selectedDate = null; renderCalendar(); return; }
+
+    if(e.target.closest('#ideasToggle')){
+      var ibody = document.getElementById('ideasBody');
+      var ibtn = document.getElementById('ideasToggle');
+      var open = ibody.style.display !== 'none';
+      ibody.style.display = open ? 'none' : 'grid';
+      ibtn.setAttribute('aria-expanded', String(!open));
+      document.getElementById('ideasChevron').style.transform = open ? '' : 'rotate(180deg)';
+      return;
+    }
+
+    var id = e.target.id;
+    if(id==='themeToggle'){ state.theme = state.theme==='night'?'day':'night'; applyTheme(); saveSettingsToDb(); return; }
+    if(id==='exportBtn'){ document.getElementById('exportModal').classList.remove('hidden'); return; }
+    if(id==='closeModalBtn'){ document.getElementById('exportModal').classList.add('hidden'); return; }
+    if(e.target.id==='exportModal'){ e.target.classList.add('hidden'); return; }
+    if(id==='downloadPdfBtn'){
+      var scope = document.querySelector('input[name="exportScope"]:checked').value;
+      var from = document.getElementById('rangeFrom').value, to = document.getElementById('rangeTo').value;
+      if(scope==='range' && (!from||!to)){ showToast('Pick a start and end date.', true); return; }
+      exportPDF(scope, from, to);
+      return;
+    }
+    if(id==='clearDataBtn'){ if(confirm('This will permanently delete all saved entries and remove any passphrase lock. Continue?')) fullReset(); return; }
+
+    if(id==='privacyBtn'){ privacyMode='idle'; renderPrivacyModal(); document.getElementById('privacyModal').classList.remove('hidden'); return; }
+    if(id==='closePrivacyBtn'){ document.getElementById('privacyModal').classList.add('hidden'); return; }
+    if(e.target.id==='privacyModal'){ e.target.classList.add('hidden'); return; }
+    if(id==='lockCancelBtn'){ privacyMode='idle'; renderPrivacyModal(); return; }
+    if(id==='lockChangeBtn'){ privacyMode='change'; renderPrivacyModal(); return; }
+    if(id==='lockRemoveBtn'){ privacyMode='remove'; renderPrivacyModal(); return; }
+    if(id==='lockEnableBtn'){
+      var p1 = document.getElementById('lockNewPass').value, p2 = document.getElementById('lockNewPassConfirm').value;
+      if(!p1 || p1.length<4){ showToast('Passphrase needs at least 4 characters.', true); return; }
+      if(p1!==p2){ showToast('Passphrases don\'t match.', true); return; }
+      await enableLock(p1); updatePrivacyIcon(); renderPrivacyModal(); showToast('Lock enabled.');
+      return;
+    }
+    if(id==='lockChangeSubmitBtn'){
+      var cur = document.getElementById('lockCurrentPass').value, np = document.getElementById('lockChangeNewPass').value, npc = document.getElementById('lockChangeNewPassConfirm').value;
+      if(np.length<4){ document.getElementById('privacyError').textContent='New passphrase needs at least 4 characters.'; return; }
+      if(np!==npc){ document.getElementById('privacyError').textContent='New passphrases don\'t match.'; return; }
+      var ok2 = await changePassphrase(cur, np);
+      if(!ok2){ document.getElementById('privacyError').textContent='Current passphrase is incorrect.'; return; }
+      privacyMode='idle'; renderPrivacyModal(); showToast('Passphrase updated.');
+      return;
+    }
+    if(id==='lockRemoveSubmitBtn'){
+      var curp = document.getElementById('lockRemoveCurrentPass').value;
+      var ok3 = await removeLock(curp);
+      if(!ok3){ document.getElementById('privacyError').textContent='Passphrase is incorrect.'; return; }
+      privacyMode='idle'; updatePrivacyIcon(); renderPrivacyModal(); showToast('Lock removed.');
+      return;
+    }
+
+    if(id==='lockScreenSubmit'){
+      var pass = document.getElementById('lockScreenPass').value;
+      var key = await verifyPassphrase(pass);
+      if(!key){ document.getElementById('lockScreenError').textContent = 'Incorrect passphrase.'; return; }
+      cryptoKey = key;
+      document.getElementById('lockScreen').classList.add('hidden');
+      await finishLoadingEntries();
+      return;
+    }
+    if(id==='lockScreenForgot'){
+      if(confirm('This erases all entries and the lock since the passphrase can\'t be recovered. Continue?')) fullReset();
+      return;
+    }
+  });
+
+  document.querySelectorAll('input[name="exportScope"]').forEach(function(r){
+    r.addEventListener('change', function(){ document.getElementById('dateRangeRow').classList.toggle('hidden', r.value!=='range' || !r.checked); });
+  });
+
+  document.getElementById('introOverlay').addEventListener('click', dismissIntro);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') dismissIntro(); });
+
+  // ---------- Init ----------
+  async function finishLoadingEntries(){
+    state.entries = await loadAllEntries();
+    if(!state.entries[state.todayKey]) state.entries[state.todayKey] = emptyEntry();
+    renderAll();
+  }
+  async function proceedAfterIntro(){
+    await settingsReady;
+    applyTheme(); updatePrivacyIcon();
+    if(state.lock && state.lock.enabled){ document.getElementById('lockScreen').classList.remove('hidden'); return; }
+    await finishLoadingEntries();
+  }
+
+  var settingsReady;
+  async function init(){
+    state.todayKey = toDateKey(new Date());
+    renderQuote();
+    document.getElementById('todayDateLabel').textContent = formatDateLabel(state.todayKey);
+    spawnIntroLeaves();
+    introTimer = setTimeout(dismissIntro, reduceMotion ? 1600 : 4200);
+
+    if(!HAS_IDB){
+      settingsReady = Promise.resolve();
+      state.theme = defaultThemeByHour();
+      state.entries[state.todayKey] = emptyEntry();
+      showToast('This browser blocks local storage for files — entries will only last this session.', true);
+      return;
+    }
+    settingsReady = loadSettingsFromDb();
+  }
+
+  window.__gapgainToast = showToast;
+  init();
+})();
+</script>
+<script>
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').then(function(){
+        return navigator.serviceWorker.ready;
+      }).then(function(){
+        if(window.__gapgainToast) window.__gapgainToast('Ready for offline use.');
+      }).catch(function(){
+        if(window.__gapgainToast) window.__gapgainToast('Offline setup failed — reload while connected to try again.', true);
+      });
+    });
+  }
+</script>
+</body>
+</html>
